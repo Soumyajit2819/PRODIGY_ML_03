@@ -7,11 +7,14 @@ and train/test splitting for the Cats vs Dogs dataset.
 
 import os
 import re
+import shutil
+import zipfile
 import numpy as np
 import cv2
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import kagglehub
 
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -19,7 +22,6 @@ from sklearn.preprocessing import StandardScaler
 from utils import (
     data_path,
     outputs_path,
-    check_dataset_exists,
     ensure_dir,
     save_figure,
     set_plot_style,
@@ -35,6 +37,47 @@ MAX_IMAGES  = 2000        # images per class (total 4000); increase if RAM allow
 TEST_SIZE   = 0.20
 RANDOM_SEED = 42
 TRAIN_DIR   = data_path("train")
+
+
+# ---------------------------------------------------------------------------
+# Dataset download
+# ---------------------------------------------------------------------------
+
+def download_dataset() -> str:
+    """
+    Download the Dogs vs Cats competition dataset via kagglehub.
+    Extracts train images into data/train/ and returns that path.
+    """
+    ensure_dir(data_path())
+
+    if os.path.isdir(TRAIN_DIR) and len(os.listdir(TRAIN_DIR)) > 100:
+        print(f"[INFO] Dataset already present → {TRAIN_DIR}")
+        return TRAIN_DIR
+
+    print("[INFO] Downloading Dogs vs Cats dataset from Kaggle …")
+    dl_path = kagglehub.competition_download("dogs-vs-cats")
+    print(f"[INFO] Downloaded to cache → {dl_path}")
+
+    # Look for train.zip and extract it
+    for root, _, files in os.walk(dl_path):
+        for fname in files:
+            if fname == "train.zip":
+                zip_path = os.path.join(root, fname)
+                print(f"[INFO] Extracting {zip_path} → {data_path()} …")
+                with zipfile.ZipFile(zip_path, "r") as z:
+                    z.extractall(data_path())
+                print(f"[INFO] Extracted → {TRAIN_DIR}")
+                return TRAIN_DIR
+            # Some versions provide a train/ folder directly
+            if fname.endswith(".jpg") and ("cat" in fname or "dog" in fname):
+                src_dir = root
+                if not os.path.isdir(TRAIN_DIR):
+                    shutil.copytree(src_dir, TRAIN_DIR)
+                return TRAIN_DIR
+
+    raise FileNotFoundError(
+        f"Could not find train.zip or images inside: {dl_path}"
+    )
 
 CLASS_MAP = {0: "cat", 1: "dog"}
 
@@ -59,7 +102,8 @@ def load_images(train_dir: str, max_per_class: int = MAX_IMAGES) -> tuple:
     X : np.ndarray  shape (N, IMG_SIZE * IMG_SIZE)   float32
     y : np.ndarray  shape (N,)   int  0=cat  1=dog
     """
-    check_dataset_exists(train_dir)
+    if not os.path.isdir(train_dir):
+        raise FileNotFoundError(f"[ERROR] Train directory not found: {train_dir}")
 
     images, labels = [], []
     counts = {"cat": 0, "dog": 0}
@@ -188,6 +232,9 @@ def run_preprocessing() -> tuple:
     X_train, X_test, y_train, y_test, scaler
     """
     ensure_dir(outputs_path())
+
+    print("[STEP] Downloading / locating dataset …")
+    download_dataset()
 
     print("[STEP] Loading images …")
     X, y = load_images(TRAIN_DIR)
