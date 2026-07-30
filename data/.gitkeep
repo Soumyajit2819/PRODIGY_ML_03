@@ -1,0 +1,3 @@
+# Download train.zip from https://www.kaggle.com/c/dogs-vs-cats/data
+# Extract and place images directly in data/train/
+# Expected: data/train/cat.0.jpg, data/train/dog.0.jpg, ...
