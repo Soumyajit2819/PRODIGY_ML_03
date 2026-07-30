@@ -1,0 +1,33 @@
+=======================================================
+  Cats vs Dogs SVM — Evaluation Report
+=======================================================
+
+Test Set Metrics
+-----------------------------------
+  Accuracy                    : 0.5
+  Precision (macro)           : 0.25
+  Recall (macro)              : 0.5
+  F1 Score (macro)            : 0.3333
+  Precision (cat)             : 0.0
+  Recall (cat)                : 0.0
+  F1 Score (cat)              : 0.0
+  Precision (dog)             : 0.5
+  Recall (dog)                : 1.0
+  F1 Score (dog)              : 0.6667
+  ROC AUC                     : 1.0
+
+Cross-Validation
+-----------------------------------
+  cv_accuracy_mean            : 0.5000
+  cv_accuracy_std             : 0.0015
+
+Classification Report
+-----------------------------------
+              precision    recall  f1-score   support
+
+         Cat       0.00      0.00      0.00       100
+         Dog       0.50      1.00      0.67       100
+
+    accuracy                           0.50       200
+   macro avg       0.25      0.50      0.33       200
+weighted avg       0.25      0.50      0.33       200

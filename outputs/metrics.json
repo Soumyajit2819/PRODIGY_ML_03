@@ -1,0 +1,14 @@
+{
+    "Accuracy": 0.5,
+    "Precision (macro)": 0.25,
+    "Recall (macro)": 0.5,
+    "F1 Score (macro)": 0.3333,
+    "Precision (cat)": 0.0,
+    "Recall (cat)": 0.0,
+    "F1 Score (cat)": 0.0,
+    "Precision (dog)": 0.5,
+    "Recall (dog)": 1.0,
+    "F1 Score (dog)": 0.6667,
+    "cv_accuracy_mean": 0.5,
+    "cv_accuracy_std": 0.0015290198144714006
+}

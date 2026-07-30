@@ -17,15 +17,15 @@ data/train/
 data/test/
 data/*.zip
 
-# Saved models
-models/*.pkl
-models/*.joblib
+# Saved models — track them
+# models/*.pkl
+# models/*.joblib
 
-# Generated outputs
-outputs/*.png
-outputs/*.csv
-outputs/*.json
-outputs/*.txt
+# Generated outputs — track them
+# outputs/*.png
+# outputs/*.csv
+# outputs/*.json
+# outputs/*.txt
 
 # IDE / OS
 .vscode/
